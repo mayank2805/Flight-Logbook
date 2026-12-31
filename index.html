@@ -329,11 +329,12 @@ form(){
   <div class="two">${i('d','Date','type="date"')}${i('n','Flight number','autocapitalize="characters" placeholder="QP 1111" maxlength="10"')}</div><p class="soft" id="al" style="margin-top:-6px" ${x.al?'':'hidden'}>${esc(x.al)}</p>
   <div class="two">${port('a','From')}${port('b','To')}</div>
   <div class="two">${i('dep','Scheduled departure','type="time"')}${i('arr','Scheduled arrival','type="time"')}</div><p class="soft" id="du" style="margin-top:-6px">${fdur()}</p>
+  <div class="two">${i('ac','Aircraft','list="types" placeholder="Boeing 737 MAX 8"')}${i('reg','Registration','autocapitalize="characters" placeholder="VT-YAM"')}</div><div id="rs" class="rs" hidden></div><datalist id="types">${TYPES.map(t=>`<option>${t}</option>`).join('')}</datalist>
   ${seg('tk','Ticket',[['r','Revenue'],['s','Standby']])}
   <label class="sw">Flew on the jump seat<input type="checkbox" data-c="js" ${x.js?'checked':''}></label>
   <div id="cab" ${x.js?'hidden':''} style="display:grid;gap:14px"><div class="two">${i('seat','Seat','autocapitalize="characters" placeholder="6A" maxlength="6"')}${seg('st','Position',[['w','Win'],['m','Mid'],['a','Aisle']])}</div>${seg('cl','Class',[['e','Economy'],['p','Premium'],['b','Business'],['f','First']])}</div>
   ${seg('why','Reason',[['p','Personal'],['w','Work']])}
-  <details ${x.ac||x.reg||x.off||x.on||x.note?'open':''}><summary>Aircraft, actual times and note</summary><div style="display:grid;gap:14px;padding-bottom:8px"><div class="two">${i('ac','Aircraft','list="types" placeholder="Boeing 737 MAX 8"')}${i('reg','Registration','autocapitalize="characters" placeholder="VT-YAM"')}</div><div id="rs" class="rs" hidden></div><datalist id="types">${TYPES.map(t=>`<option>${t}</option>`).join('')}</datalist><div class="two">${i('off','Took off','type="time"')}${i('on','Landed','type="time"')}</div>${i('al','Airline')}${i('note','Note','maxlength="300"')}</div></details>
+  <details ${x.off||x.on||x.note?'open':''}><summary>Actual times, airline and note</summary><div style="display:grid;gap:14px;padding-bottom:8px"><div class="two">${i('off','Took off','type="time"')}${i('on','Landed','type="time"')}</div>${i('al','Airline')}${i('note','Note','maxlength="300"')}</div></details>
   <p id="er" class="bad" role="alert"></p><button class="solid">${x.id?'Save changes':'Save flight'}</button></form>`;
 },
 settings(){
