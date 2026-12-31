@@ -47,11 +47,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--soft)}.f input,.f select{width:100%;min-height:48px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-size:16px;-webkit-appearance:none;appearance:none}.f select{appearance:auto;-webkit-appearance:auto}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:13px;background:var(--card)}.seg button{border-radius:10px;padding:0 4px;color:var(--soft);font-weight:500}.seg [aria-pressed=true]{background:#334058;color:var(--ink)}
 .sg{position:absolute;z-index:6;left:0;right:0;top:100%;margin-top:4px;background:var(--up);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px #0009}.sg button{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;text-align:left;border-radius:0;color:var(--ink);min-height:46px}.sg button+button{border-top:1px solid #334058}
+.rs{border-radius:14px;overflow:hidden;background:var(--up)}.rs button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border-radius:0;text-align:left;min-height:48px}.rs button+button{border-top:1px solid #334058}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;font-size:16px;color:var(--ink)}.sw input{width:24px;height:24px;accent-color:var(--gold)}
 #toast{position:fixed;z-index:9;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:592px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;padding:6px 8px 6px 18px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:500}#toast button{font-weight:700}
 dialog{border:0;border-radius:22px;padding:22px;width:min(92vw,420px);background:var(--up);color:var(--ink)}dialog::backdrop{background:#000a}dialog .col{display:grid;gap:10px;margin-top:16px}
 details{border-top:1px solid var(--line)}summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:500;font-size:16px}
-textarea{width:100%;min-height:110px;padding:12px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px ui-monospace,monospace}
+textarea{width:100%;min-height:110px;padding:12px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px ui-monospace,monospace}
 .rv{border-radius:28px;padding:30px 24px 26px;background:var(--gold);color:var(--bg);display:grid;gap:20px}.rv .y{font-size:clamp(64px,22vw,104px);line-height:.85;letter-spacing:-.05em}.rv .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;border-top:2px solid var(--bg);padding-top:18px}.rv .g b{display:block;font-size:27px;line-height:1.1}.rv .w{font-size:17px;font-weight:600;line-height:1.35}
 button.rk{width:100%;padding:0;text-align:left;border-radius:8px;min-height:36px}.rk.km{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) 66px}
 #sel{position:fixed;inset:auto 0 0;z-index:6;background:var(--up);border-top:1px solid #3b465a;padding:12px 22px calc(12px + env(safe-area-inset-bottom))}#sel>div{max-width:576px;margin:auto;display:grid;gap:10px}
@@ -235,7 +236,7 @@ async function connect(){
     },none);
   }catch{none()}
 }
-addEventListener('online',()=>{flush();autoLook()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoLook()});
+addEventListener('online',()=>flush());
 const setMeta=o=>{Object.assign(meta,o);put('meta',meta)};
 const save=()=>{db.fl.sort(order);const ok=put('data',db);setMeta({dirty:true});navigator.storage?.persist?.().catch(()=>{});return ok};
 let snap=null,toastT;
@@ -289,7 +290,7 @@ flight({id}){
   <div class="bp"><div class="t" style="background:${hue(f.al)}"><span>${esc([f.al,f.n].filter(Boolean).join(' ')||'Flight')}</span><span style="text-align:right">${long(f.d)}</span></div>
   <div class="m"><div class="c n"><b>${esc(f.a)}</b><span><i></i>${plane('#0c111b',22)}<i></i></span><b>${esc(f.b)}</b></div><div class="s" style="font-size:16px"><span>${esc(ap(f.a).n)}</span><span style="flex:none">${hm(f.min??dur(f))}</span><span style="text-align:right">${esc(ap(f.b).n)}</span></div>${f.dep||f.arr?`<div class="s n" style="font-size:24px;color:var(--bg);margin-top:18px"><span>${f.dep||'–'}</span><span>${f.arr||'–'}</span></div>`:''}</div><div class="p"></div>
   <div class="d">${c('Aircraft',f.ac)}${c('Registration',f.reg)}${c('Seat',f.js?'Jump seat'+(f.seat?', '+f.seat:''):f.seat&&f.seat+(f.st?', '+{w:'window',m:'middle',a:'aisle'}[f.st]:''))}${c('Ticket',{r:'Revenue',s:'Standby'}[f.tk])}${c('Class',f.js?'':{e:'Economy',p:'Premium economy',b:'Business',f:'First'}[f.cl])}${c('Reason',{p:'Personal',w:'Work'}[f.why])}${c('Distance',km(f.a,f.b)?Math.round(km(f.a,f.b)).toLocaleString('en')+' km':'')}${c('Took off',f.off)}${c('Landed',f.on)}${c('In the air',air?hm(air):'')}</div></div>
-  <div class="card">${flown(f)?`<p style="font-size:17px;font-weight:600">Your ${nth(same)} ${esc(ap(f.a).n)} to ${esc(ap(f.b).n)} flight</p>${reg?`<p class="soft" style="margin-top:4px">${reg===1?'First':nth(reg)} time on aircraft ${esc(f.reg)}</p>`:''}${late!=null&&Math.abs(late)<700?`<p class="soft" style="margin-top:4px">${Math.abs(late)<5?'Landed on time':'Landed '+hm(Math.abs(late)).replace(/^0h /,'')+(late>0?' after':' before')+' the scheduled arrival'}</p>`:''}`:`<p style="font-size:17px;font-weight:600">${inDays(f)}</p>`}${f.note?`<p style="margin-top:8px">${esc(f.note)}</p>`:''}</div>${!ONLINE&&meta.key&&f.n&&landed(f)&&blanks(f).length&&dn(today())-dn(f.d)<365?`<button class="line" data-a="lk1" data-id="${f.id}">Look up missing details</button>`:''}</section>`;
+  <div class="card">${flown(f)?`<p style="font-size:17px;font-weight:600">Your ${nth(same)} ${esc(ap(f.a).n)} to ${esc(ap(f.b).n)} flight</p>${reg?`<p class="soft" style="margin-top:4px">${reg===1?'First':nth(reg)} time on aircraft ${esc(f.reg)}</p>`:''}${late!=null&&Math.abs(late)<700?`<p class="soft" style="margin-top:4px">${Math.abs(late)<5?'Landed on time':'Landed '+hm(Math.abs(late)).replace(/^0h /,'')+(late>0?' after':' before')+' the scheduled arrival'}</p>`:''}`:`<p style="font-size:17px;font-weight:600">${inDays(f)}</p>`}${f.note?`<p style="margin-top:8px">${esc(f.note)}</p>`:''}</div>${flown(f)&&!f.reg?`<form id="rf" data-id="${f.id}" class="card" style="display:grid;gap:10px" novalidate><div class="f" style="position:relative"><label for="rq" style="font-size:16px;color:var(--ink);font-weight:500">Add registration</label><div style="display:flex;gap:10px"><input id="rq" data-i="rq" style="flex:1;background:var(--bg)" placeholder="Last letters, like YAM" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"><button class="pill" style="color:var(--ink)">Save</button></div></div><div id="rs" class="rs" hidden></div></form>`:''}</section>`;
 },
 drill(q){
   const l=drill(q),t=tot(l),y=yr(),sub=[y==='all'?'All time':y,q.k!=='blank'&&tkF()?{r:'Revenue',s:'Standby'}[tkF()]:''].filter(Boolean).join(', ');
@@ -332,16 +333,14 @@ form(){
   <label class="sw">Flew on the jump seat<input type="checkbox" data-c="js" ${x.js?'checked':''}></label>
   <div id="cab" ${x.js?'hidden':''} style="display:grid;gap:14px"><div class="two">${i('seat','Seat','autocapitalize="characters" placeholder="6A" maxlength="6"')}${seg('st','Position',[['w','Win'],['m','Mid'],['a','Aisle']])}</div>${seg('cl','Class',[['e','Economy'],['p','Premium'],['b','Business'],['f','First']])}</div>
   ${seg('why','Reason',[['p','Personal'],['w','Work']])}
-  <details ${x.ac||x.reg||x.off||x.on||x.note?'open':''}><summary>Aircraft, actual times and note</summary><div style="display:grid;gap:14px;padding-bottom:8px"><div class="two">${i('ac','Aircraft','list="types" placeholder="Boeing 737 MAX 8"')}${i('reg','Registration','autocapitalize="characters" placeholder="VT-YAM"')}</div><datalist id="types">${TYPES.map(t=>`<option>${t}</option>`).join('')}</datalist><div class="two">${i('off','Took off','type="time"')}${i('on','Landed','type="time"')}</div>${i('al','Airline')}${i('note','Note','maxlength="300"')}</div></details>
+  <details ${x.ac||x.reg||x.off||x.on||x.note?'open':''}><summary>Aircraft, actual times and note</summary><div style="display:grid;gap:14px;padding-bottom:8px"><div class="two">${i('ac','Aircraft','list="types" placeholder="Boeing 737 MAX 8"')}${i('reg','Registration','autocapitalize="characters" placeholder="VT-YAM"')}</div><div id="rs" class="rs" hidden></div><datalist id="types">${TYPES.map(t=>`<option>${t}</option>`).join('')}</datalist><div class="two">${i('off','Took off','type="time"')}${i('on','Landed','type="time"')}</div>${i('al','Airline')}${i('note','Note','maxlength="300"')}</div></details>
   <p id="er" class="bad" role="alert"></p><button class="solid">${x.id?'Save changes':'Save flight'}</button></form>`;
 },
 settings(){
   let sh=false;try{sh=!ONLINE&&navigator.canShare?.({files:[new File(['x'],'x.txt',{type:'text/plain'})]})}catch{}const no=db.fl.length?'':'disabled';
   return `<section class="pg"><div class="hd"><h1>Import and export</h1><button class="link" data-a="bk">Done</button></div>
-  <h2>Import flights</h2><p class="soft" style="margin-top:-12px">Use a CSV from this app or from Flightradar24 (my.flightradar24.com/settings/export). Choose the file or paste its contents. Flights already here are skipped.</p><textarea id="pst" aria-label="Paste CSV" placeholder="Date,Flight number,From,To…" spellcheck="false"></textarea><div class="two"><button class="line" data-a="chk">Check pasted text</button><button class="line" data-a="file" data-v="csv">Choose file</button></div>
+  <h2>Import flights</h2><p class="soft" style="margin-top:-12px">Use a CSV from this app or from Flightradar24 (my.flightradar24.com/settings/export). Choose the file or paste its contents. Flights already here aren’t repeated, but any blank details are filled in.</p><textarea id="pst" aria-label="Paste CSV" placeholder="Date,Flight number,From,To…" spellcheck="false"></textarea><div class="two"><button class="line" data-a="chk">Check pasted text</button><button class="line" data-a="file" data-v="csv">Choose file</button></div>
   <h2>Export and back up</h2><p class="soft" style="margin-top:-12px" id="bk">${ONLINE?'This version saves to your Claude account. A backup file moves your flights to the phone app later.':'Your flights are only on this phone. '+(meta.backup?'Last backup '+long(meta.backup)+(meta.dirty?', changed since.':'.'):'Not backed up yet.')}</p><div class="two">${sh?`<button class="line" data-a="share" ${no}>Share backup</button>`:''}<button class="line" data-a="down" ${no}>Download backup</button><button class="line" data-a="file" data-v="json">Restore backup</button><button class="line" data-a="csv" ${no}>Export CSV</button></div><p class="soft" style="margin-top:-8px">The backup keeps everything and can be restored here. The CSV opens in Excel or Google Sheets.</p><input type="file" id="fi" data-c="file" hidden aria-label="File">
-  <h2>Online lookup</h2>${ONLINE?'<p class="soft" style="margin-top:-12px">Works only in the version you install from GitHub.</p>':`<p class="soft" style="margin-top:-12px">When you open the app online, it looks up flights from the last 14 days that have landed and fills in a missing aircraft, registration, takeoff or landing time. It never changes what you’ve entered.</p>
-  <label class="f">Your RapidAPI key for AeroDataBox<input id="key" type="password" data-i="key" value="${esc(meta.key||'')}" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label><p class="soft" style="margin-top:-8px">The key stays on this phone and isn’t included in backups.</p><button class="line" data-a="lk" ${meta.key?'':'disabled'} id="lkb">Look up recent flights now</button><div id="lko" role="status" class="soft">${lkText()}</div>`}
   ${db.own.length?`<h2>Airports you added</h2>${db.own.map(o=>`<div class="hd"><span>${esc(o.n)}, ${o.c}</span><button class="link" data-a="own" data-c="${o.c}">Edit</button></div>`).join('')}`:''}
   <details><summary>How the numbers work</summary><p class="soft" style="padding-bottom:12px">Distance is the shortest path between the two airports. Hours use the scheduled times, corrected for time zones, or an estimate from the distance if you leave the times blank. Upcoming flights join the map and stats once they depart. The ticket filter in Stats doesn’t change the map.</p></details><p class="soft" id="sv">${esc(saved)}</p></section>`;
 }};
@@ -417,44 +416,17 @@ function show(){
   if(booted&&s.v==='map')setupMap();if(s.v==='list')document.querySelector('.chips [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 
-// ===== Online lookup (AeroDataBox through RapidAPI). Only in the installed version, with the person's own key. =====
-const HOST='aerodatabox.p.rapidapi.com',NEED={ac:'aircraft',reg:'registration',off:'takeoff time',on:'landing time'};
-const blanks=f=>Object.keys(NEED).filter(k=>!f[k]);
-const landed=f=>{const z=zone(f.a),t=z&&utc(f.d,f.dep||'23:59',z);return t?Date.now()>t+((f.min??dur(f)??120)+30)*6e4:f.d<today()};
-let lkBusy=false,lkLog=[];
-const lkText=()=>lkBusy?'Looking up…':lkLog.map(x=>`<p style="margin-top:8px"><b style="color:var(--ink)">${esc(x[0])}</b><br>${esc(x[1])}</p>`).join('');
-const lkShow=()=>{if($('lko'))$('lko').innerHTML=lkText()};
-const model=m=>{let t=String(m||'').trim().replace(/\s*neo$/i,'neo').replace(/^(A[23]\d\d)/,'Airbus $1').replace(/^7\d7/,x=>'Boeing '+x);return t.replace(/^Boeing 737 ?MAX ?(\d+)/i,'Boeing 737 MAX $1').replace(/^Boeing 737-(\d)( |$)/,'Boeing 737 MAX $1$2').trim()};
-const clock=x=>{const t=/[ T](\d\d:\d\d)/.exec(typeof x==='string'?x:x?.local||'');return t&&okT(t[1])?t[1]:''};
-class Stop extends Error{}
-async function ask1(f){
-  let r;const go=new AbortController(),t=setTimeout(()=>go.abort(),15000);
-  try{r=await fetch(`https://${HOST}/flights/number/${encodeURIComponent(f.n)}/${f.d}?withAircraftImage=false&withLocation=false`,{headers:{'x-rapidapi-key':meta.key,'x-rapidapi-host':HOST},signal:go.signal})}catch{throw new Stop(navigator.onLine===false?'You’re offline.':'Couldn’t reach the service. It may be blocking requests from apps.')}finally{clearTimeout(t)}
-  if(r.status===204||r.status===404)return null;
-  if(r.status===401||r.status===403)throw new Stop('The service refused the key. Check that it’s pasted fully and that you’ve subscribed to AeroDataBox’s free Basic plan. (Code '+r.status+')');
-  if(r.status===429)throw new Stop('You’ve reached the limit for now. Try again later. (Code 429)');
-  if(!r.ok)throw new Stop('The service had a problem. (Code '+r.status+')');
-  let j;try{j=await r.json()}catch{return null}
-  const l=Array.isArray(j)?j:[j],code=x=>x?.airport?.iata;return l.find(x=>code(x?.departure)===f.a&&code(x?.arrival)===f.b)||(l.length?{other:l.map(x=>(code(x?.departure)||'?')+' to '+(code(x?.arrival)||'?')).join(', ')}:null);
+// Registrations flown before, this airline's first; three new letters also offer the airline's usual prefix, like VT-.
+function regs(q,al){
+  const t=q.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!t)return [];const m=new Map();for(const f of db.fl)if(f.reg){const o=m.get(f.reg)||{r:f.reg,ac:'',n:0,al:0};o.n++;o.ac||=f.ac;if(f.al===al)o.al++;m.set(f.reg,o)}
+  const z=r=>r.replace(/[^A-Z0-9]/g,''),l=[...m.values()].filter(o=>z(o.r).includes(t)).sort((a,b)=>(b.al>0)-(a.al>0)||z(b.r).endsWith(t)-z(a.r).endsWith(t)||b.n-a.n).slice(0,4);
+  const pre=tally([...m.values()].filter(o=>o.al&&/-/.test(o.r)),o=>o.r.split('-')[0]+'-')[0]?.[0];if(pre&&/^[A-Z]{3}$/.test(t)&&!l.some(o=>o.r===pre+t))l.unshift({r:pre+t,ac:'',n:0});
+  return l;
 }
-// Returns what was filled in, and says what the service didn't have.
-function fill(id,x){
-  const f=db.fl.find(y=>y.id===id);if(!f)return [[],''];if(!x)return [[],'Not found.'];if(x.other)return [[],'Found this flight number, but on another route: '+x.other+'.'];
-  const D=x.departure||{},A=x.arrival||{},v={ac:model(x.aircraft?.model),reg:String(x.aircraft?.reg||'').toUpperCase(),off:clock(D.runwayTime||D.runwayTimeLocal),on:clock(A.runwayTime||A.runwayTimeLocal),dep:clock(D.scheduledTime||D.scheduledTimeLocal),arr:clock(A.scheduledTime||A.scheduledTimeLocal)};
-  const need=blanks(f),got=need.filter(k=>v[k]);for(const k of got)f[k]=v[k].slice(0,50);for(const k of ['dep','arr'])if(!f[k]&&v[k]){f[k]=v[k];f.min=null}if(f.min==null)f.min=gap(f.d,f.dep,f.a,f.arr,f.b);
-  const miss=need.filter(k=>!v[k]);return [got,(got.length?'Filled in '+got.map(k=>NEED[k]).join(', ')+'.':'')+(miss.length?' Not available: '+miss.map(k=>NEED[k]).join(', ')+'.':'')+(x.status?' Status: '+x.status+'.':'')];
-}
-async function lookup(ids,auto){
-  if(lkBusy||ONLINE||!meta.key)return;lkBusy=true;lkLog=[];lkShow();let n=0,done=0;const L=[],tried={...meta.tried};
-  try{for(const id of ids){const f=db.fl.find(y=>y.id===id);if(!f)continue;if(done++)await new Promise(r=>setTimeout(r,1300));if(auto&&X)break;const x=await ask1(f);tried[id]={n:(tried[id]?.n||0)+1,t:Date.now()};const [got,say]=fill(id,x);if(got.length)n++;L.push([`${f.n}, ${f.a} to ${f.b}, ${long(f.d)}`,say.trim()])}}
-  catch(e){L.push(['Stopped',e instanceof Stop?e.message:'Something went wrong.'])}
-  lkBusy=false;lkLog=L;for(const k in tried)if(Date.now()-tried[k].t>40*864e5)delete tried[k];setMeta({tried});if(n)save();
-  const v=view().v;if(X)return;if(v==='settings')lkShow();else if(n||!auto){const y=scrollY;show();scrollTo(0,y)}
-  if(n)toast(auto?'Filled in details for '+pl(n,'flight'):L[0][1]);else if(!auto&&v!=='settings')toast(L[0]?.[1]||'Nothing to look up.');
-}
-const recent=()=>db.fl.filter(f=>f.n&&landed(f)&&blanks(f).length&&dn(today())-dn(f.d)<=14);
-// By itself: at most 6 tries a flight, 6 hours apart.
-function autoLook(){if(ONLINE||!meta.key||X||navigator.onLine===false)return;const l=recent().filter(f=>{const t=meta.tried?.[f.id];return !t||t.n<6&&Date.now()-t.t>6*36e5});if(l.length)lookup(l.map(f=>f.id),true)}
+const regList=(q,al)=>regs(q,al).map(o=>`<button type="button" data-a="reg" data-r="${esc(o.r)}"><span class="n">${esc(o.r)}</span><span class="soft" style="font-size:14px">${o.n?esc(o.ac.replace(/^(Boeing|Airbus) /,''))+', '+pl(o.n,'flight'):'New'}</span></button>`).join('');
+const acOf=r=>db.fl.find(f=>f.reg===r&&f.ac)?.ac||'';
+// The aircraft type, when every flight logged with an airline (at least 5) was on the same one.
+const fleet=al=>{const l=al?db.fl.filter(f=>f.al===al&&f.ac):[];return l.length>4&&l.every(f=>f.ac===l[0].ac)?l[0].ac:''};
 
 // ===== Actions =====
 let X=null,yesFn=null,pend=null;
@@ -462,7 +434,9 @@ const near=(q)=>{const w=q.trim().toLowerCase();if(!w)return [];const use=new Ma
 function ask(h,p,btn,f,cls=''){yesFn=f;$('dlg').innerHTML=`<h2>${esc(h)}</h2>${p?`<p class="soft" style="margin-top:6px">${esc(p)}</p>`:''}<div class="col"><button class="solid" data-a="yes">${btn}</button><button class="line" data-a="dx">Cancel</button></div>`;$('dlg').showModal()}
 function lineName(n){return LINES[n.replace(/\s/g,'').toUpperCase().slice(0,2)]||''}
 // Entering a flight number you have flown before fills in its route, times and airline, wherever those are still blank.
-function recall(){const n=X.n.replace(/\s/g,'').toUpperCase(),o=n.length>3&&db.fl.find(f=>f.n===n&&f.id!==X.id);let c=false;const al=lineName(n);if(al&&(!X.al||X._al)){X.al=al;X._al=1;c=true}if(o)for(const k of ['a','b','dep','arr'])if(!X[k]&&!X['_'+k]){X[k]=o[k];c=true}if(c)refill()}
+function recall(){const n=X.n.replace(/\s/g,'').toUpperCase(),o=n.length>3&&db.fl.find(f=>f.n===n&&f.id!==X.id);let c=false;const al=lineName(n);if(al&&(!X.al||X._al)){X.al=al;X._al=1;c=true}if(o)for(const k of ['a','b','dep','arr'])if(!X[k]&&!X['_'+k]){X[k]=o[k];c=true}if(c)refill();guessAc()}
+function guessAc(){if(X.id&&!X._ac&&X.ac||X.ac&&!X._ac)return;const a=fleet(X.al);if(a!==X.ac){X.ac=a;X._ac=1;if($('x-ac')&&document.activeElement!==$('x-ac'))$('x-ac').value=a}}
+function setReg(id,r){const f=db.fl.find(x=>x.id===id);r=r.trim().toUpperCase();if(!f||!r)return;remember();f.reg=r.slice(0,12);if(!f.ac)f.ac=acOf(r);save();show();toast(r+' added',true)}
 function refill(){for(const k of ['dep','arr','al'])if($('x-'+k)&&document.activeElement!==$('x-'+k))$('x-'+k).value=X[k];for(const k of ['a','b'])if(X[k]&&document.activeElement!==$('x-'+k))$('x-'+k).value=ap(X[k]).n+', '+X[k];$('al').hidden=!X.al;$('al').textContent=X.al;$('du').textContent=fdur()}
 const A={
 tab(d){T=null;SEL=null;nav.swap({...nav.state,v:d.v,id:undefined});if(ONLINE)stack.splice(0,stack.length-1);show();scrollTo(0,0)},
@@ -490,10 +464,9 @@ port(d){X[d.k]=d.c;X['_'+d.k]='';$('x-'+d.k).value=ap(d.c).n+', '+d.c;$('sg-'+d.
 own(d){const o=db.own.find(x=>x.c===d.c)||{c:(d.q||'').length<5?(d.q||'').toUpperCase():'',n:(d.q||'').length<5?'':d.q};pend={k:d.k,old:d.c};$('dlg').innerHTML=`<h2>${d.c?'Edit airport':'Add an airport'}</h2><div class="col"><div class="two"><label class="f">Code<input id="o-c" maxlength="4" value="${esc(o.c)}" autocapitalize="characters" ${d.c?'readonly':''}></label><label class="f">City<input id="o-n" maxlength="40" value="${esc(o.n)}"></label></div><div class="two"><label class="f">Latitude<input id="o-la" inputmode="text" value="${o.la??''}" placeholder="19.09"></label><label class="f">Longitude<input id="o-lo" inputmode="text" value="${o.lo??''}" placeholder="72.87"></label></div><label class="f">Country<select id="o-cc"><option value="">Choose</option>${Object.keys(TZ).map(c=>[c,country(c)]).sort((a,b)=>a[1]<b[1]?-1:1).map(([c,n])=>`<option value="${c}" ${c===o.cc?'selected':''}>${esc(n)}</option>`).join('')}</select></label><p class="soft">Without a position it won’t show on the map or add distance.</p><p id="o-e" class="bad" role="alert"></p><button class="solid" data-a="ownSave">Save airport</button><button class="line" data-a="dx">Cancel</button></div>`;$('dlg').showModal()},
 ownSave(){const v=i=>$('o-'+i).value.trim(),c=v('c').toUpperCase(),la=v('la')===''?null:+v('la'),lo=v('lo')===''?null:+v('lo');if(!/^[A-Z0-9]{3,4}$/.test(c)||!v('n')){$('o-e').textContent='Enter a 3-letter code and a city.';return}if(la!=null&&!(Math.abs(la)<=90)||lo!=null&&!(Math.abs(lo)<=180)||(la==null)!==(lo==null)){$('o-e').textContent='Enter both numbers, like 19.09 and 72.87, or leave both blank.';return}
   if(!pend.old&&APT[c]){$('dlg').close();A.port({k:pend.k,c});return}db.own=db.own.filter(o=>o.c!==c);db.own.push({c,n:v('n'),cc:v('cc'),la,lo});save();$('dlg').close();if(pend.k)A.port({k:pend.k,c});else show()},
+reg(d){if(X){X.reg=d.r;$('x-reg').value=d.r;$('rs').hidden=true;const a=acOf(d.r);if(a&&(!X.ac||X._ac)){X.ac=a;$('x-ac').value=a}}else setReg($('rf').dataset.id,d.r)},
 yes(){const f=yesFn;yesFn=null;$('dlg').close();f?.()},dx(){$('dlg').close()},
 file(d){$('fi').dataset.v=d.v;$('fi').click()},chk(){incsv($('pst').value)},
-lk(){const l=recent();if(!l.length){lkLog=[['Nothing to look up','Every flight from the last 14 days already has its details.']];lkShow();return}lookup(l.map(f=>f.id),false)},
-lk1(d,el){el.disabled=true;el.textContent='Looking up…';lookup([d.id],false)},
 async share(){try{await navigator.share({files:[bf('text/plain','.txt')]});setMeta({backup:today(),dirty:false});show()}catch(e){if(e.name!=='AbortError')toast('Sharing didn’t work. Use Download backup.')}},
 async down(){if(await dl(bf('application/json','.json'))){setMeta({backup:today(),dirty:false});show()}},
 csv(){const q=s=>/[",\n]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':s??'',h=m=>m==null?'':p2(Math.floor(m/60))+':'+p2(m%60)+':00';dl(new File(['Date,Flight number,From,To,Dep time,Arr time,Duration,Airline,Aircraft,Registration,Seat number,Seat type,Flight class,Flight reason,Note,Ticket,Jump seat,Took off,Landed\n'+[...db.fl].reverse().map(f=>[f.d,f.n,`${ap(f.a).n} (${f.a})`,`${ap(f.b).n} (${f.b})`,f.dep,f.arr,h(f.min??dur(f)),f.al,f.ac,f.reg,f.seat,{w:1,m:2,a:3}[f.st]||0,{e:1,b:2,f:3,p:4}[f.cl],{p:1,w:2}[f.why]||0,f.note,{r:'Revenue',s:'Standby'}[f.tk]||'',f.js?'Yes':'',f.off,f.on].map(q).join()).join('\n')+'\n'],'flights-'+today()+'.csv',{type:'text/csv'}))}
@@ -509,11 +482,16 @@ function readCsv(t){const [h,...R]=rows(t),ix=n=>h?.findIndex(x=>x.trim().toLowe
     L.push(tidyF({d,n:v('Flight number'),a,b,dep:v('Dep time').slice(0,5),arr:v('Arr time').slice(0,5),off:v('Took off'),on:v('Landed'),min:gap(d,v('Dep time').slice(0,5),a,v('Arr time').slice(0,5),b)??(D?+D[1]*60+ +D[2]:null),al:am?.[2]==='QP'?'Akasa Air':nm,ac:{'Airbus A320-200':'Airbus A320','Airbus A321-200':'Airbus A321'}[ac]||ac,reg:v('Registration'),seat:v('Seat number'),st:{1:'w',2:'m',3:'a'}[v('Seat type')],cl:{1:'e',2:'b',3:'f',4:'p'}[v('Flight class')],why:{1:'p',2:'w'}[v('Flight reason')],tk:{Revenue:'r',Standby:'s'}[v('Ticket')],js:v('Jump seat')==='Yes',note:v('Note')}))}
   return {L,own,bad}}
 const sig=f=>[f.d,f.n,f.a,f.b].join();
-function incsv(t){const r=readCsv(t);if(!r){toast('That doesn’t look like a Flightradar24 export.');return}const s=new Set(db.fl.map(sig)),nw=r.L.filter(f=>!s.has(sig(f)));if(!nw.length){toast(r.L.length?'All '+r.L.length+' flights are already here.':'No flights found.');return}
-  const lost=r.own.length?' '+r.own.map(o=>o.c).join(', ')+' won’t show on the map until you add a position under Import/export.':'';ask('Import '+pl(nw.length,'flight')+'?',(r.L.length-nw.length?pl(r.L.length-nw.length,'flight')+' already here. ':'')+(r.bad?pl(r.bad,'line')+' couldn’t be read.':'')+lost,'Import',()=>{remember();db.fl.push(...nw);db.own.push(...r.own);save();show();toast(pl(nw.length,'flight')+' imported',true)})}
-const I={key(el){setMeta({key:el.value.trim()});$('lkb').disabled=!meta.key},
-q(el){Q.q=el.value;Q.max=60;$('fl').innerHTML=flist();selBar()},
-x(el){const k=el.dataset.k;X[k]=el.value;if(k==='n')recall();if(k==='al')X._al=0;if(k==='seat'&&!X.st&&side(X.seat.toUpperCase())){X.st='w';document.querySelectorAll('[data-k=st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='w'))}if(['d','dep','arr'].includes(k))$('du').textContent=fdur()},
+const GAP=['n','dep','arr','off','on','al','ac','reg','seat','st'];
+function incsv(t){const r=readCsv(t);if(!r){toast('That doesn’t look like a Flightradar24 export.');return}
+  const by=new Map(db.fl.map(f=>[sig(f),f])),nw=[],fix=[];
+  for(const x of r.L){const f=by.get(sig(x))||db.fl.find(f=>f.d===x.d&&f.a===x.a&&f.b===x.b&&(!f.n||!x.n));if(!f){nw.push(x);continue}const k=GAP.filter(k=>!f[k]&&x[k]&&!(f.js&&(k==='seat'||k==='st')));if(k.length)fix.push([f.id,Object.fromEntries(k.map(k=>[k,x[k]]))])}
+  if(!nw.length&&!fix.length){toast(r.L.length?'All '+r.L.length+' flights are already here, with nothing to add.':'No flights found.');return}
+  const lost=r.own.length?' '+r.own.map(o=>o.c).join(', ')+' won’t show on the map until you add a position under Import/export.':'',g=k=>fix.filter(x=>x[1][k]).length,what=[[g('reg'),'registration'],[g('ac'),'aircraft type']].filter(x=>x[0]).map(x=>pl(...x)).join(' and ');
+  ask(nw.length?'Import '+pl(nw.length,'flight')+'?':'Fill in '+pl(fix.length,'flight')+'?',(nw.length&&fix.length?pl(fix.length,'flight')+' already here will get missing details':fix.length?'Only blank details are filled in':'')+(fix.length?(what?', including '+what:'')+'. ':'')+(r.bad?pl(r.bad,'line')+' couldn’t be read.':'')+lost,nw.length?'Import':'Fill in',()=>{remember();db.fl.push(...nw);db.own.push(...r.own);for(const [id,v] of fix){const f=db.fl.find(x=>x.id===id);if(!f)continue;Object.assign(f,v);if(v.dep||v.arr||!f.min)f.min=gap(f.d,f.dep,f.a,f.arr,f.b)}save();show();toast([nw.length?pl(nw.length,'flight')+' imported':'',fix.length?pl(fix.length,'flight')+' filled in':''].filter(Boolean).join(', '),true)})}
+const I={q(el){Q.q=el.value;Q.max=60;$('fl').innerHTML=flist();selBar()},
+rq(el){$('rs').innerHTML=regList(el.value,db.fl.find(f=>f.id===$('rf').dataset.id)?.al);$('rs').hidden=!$('rs').innerHTML},
+x(el){const k=el.dataset.k;X[k]=el.value;if(k==='ac')X._ac=0;if(k==='reg'){$('rs').innerHTML=regList(el.value,X.al);$('rs').hidden=!$('rs').innerHTML}if(k==='n')recall();if(k==='al'){X._al=0;guessAc()}if(k==='seat'&&!X.st&&side(X.seat.toUpperCase())){X.st='w';document.querySelectorAll('[data-k=st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='w'))}if(['d','dep','arr'].includes(k))$('du').textContent=fdur()},
 port(el){const k=el.dataset.k,q=el.value;X[k]='';X['_'+k]=q;const l=near(q),b=$('sg-'+k);b.hidden=!q.trim();b.innerHTML=l.map(a=>`<button type="button" data-a="port" data-k="${k}" data-c="${a.c}"><span>${esc(a.n)}</span><span class="soft n">${a.c}</span></button>`).join('')+(l.length>2?'':`<button type="button" data-a="own" data-k="${k}" data-q="${esc(q.trim())}">Add another airport</button>`);$('du').textContent=''}};
 const C={year(el){A.yr({v:el.value})},js(el){X.js=el.checked;$('cab').hidden=X.js;$('cab').style.display=X.js?'none':'grid'},
 async file(el){const f=el.files[0],k=el.dataset.v;el.value='';if(!f)return;const t=await f.text();if(k==='csv'){incsv(t);return}let d;try{d=JSON.parse(t)}catch{}if(d?.app!=='flight-log'){toast('That isn’t a backup from this app.');return}const n=clean(d);ask('Restore this backup?',`It has ${pl(n.fl.length,'flight')} and replaces the ${pl(db.fl.length,'flight')} here now.`,'Restore',()=>{remember();db=n;save();setMeta({dirty:false,backup:today()});V=null;show();toast('Backup restored',true)})}};
@@ -522,15 +500,15 @@ document.addEventListener('input',e=>{const f=e.target.dataset?.i;if(f)I[f](e.ta
 document.addEventListener('change',e=>{const f=e.target.dataset?.c;if(f)C[f]?.(e.target)});
 document.addEventListener('focusout',e=>{const k=e.target.dataset?.i==='port'&&e.target.dataset.k;if(!k||!X||X[k])return;const l=near(e.target.value);if(l[0]&&(l[0].c.toLowerCase()===e.target.value.trim().toLowerCase()||l.length===1)&&!e.relatedTarget?.closest?.('.sg'))A.port({k,c:l[0].c})});
 document.addEventListener('submit',e=>{
-  e.preventDefault();const bad=(t,k)=>{$('er').textContent=t;$('x-'+k)?.focus()};
+  e.preventDefault();if(e.target.id==='rf'){const l=regs($('rq').value,db.fl.find(f=>f.id===e.target.dataset.id)?.al),v=$('rq').value.trim();if(!v)return;setReg(e.target.dataset.id,v.length<4&&l.length===1?l[0].r:v.length<4&&l[0]?.r.endsWith(v.toUpperCase())&&!l[1]?.r.endsWith(v.toUpperCase())?l[0].r:v);return}const bad=(t,k)=>{$('er').textContent=t;$('x-'+k)?.focus()};
   if(!/^\d{4}-\d\d-\d\d$/.test(X.d))return bad('Choose a date.','d');for(const [k,w] of [['a','from'],['b','to']])if(!X[k])return bad(`Choose the airport you flew ${w} from the list.`,k);if(X.a===X.b)return bad('From and to are the same airport.','b');
   const o=X.id&&db.fl.find(f=>f.id===X.id),f=tidyF({...X,min:null});f.min=o&&['d','a','b','dep','arr'].every(k=>o[k]===f[k])?o.min:gap(f.d,f.dep,f.a,f.arr,f.b);if(f.js)f.st='';
   remember();db.fl=db.fl.filter(x=>x.id!==f.id);db.fl.push(f);if(!save())return;X=null;const y=yr();if(y!=='all'&&!f.d.startsWith(y))setMeta({y:'all'});V=null;nav.back();toast(o?'Changes saved':flown(f)?'Flight added':'Flight added. '+inDays(f)+'.',true);
 });
 
 // ===== Start =====
-try{meta=get('meta')||{};if(!ONLINE)db=clean(get('data'))}catch{setTimeout(()=>toast('This browser is blocking storage, so nothing can be saved here.'))}
-function boot(d){if(ONLINE){if(d?.stack?.length){stack.splice(0,stack.length,...d.stack);X=d.X;Q=d.Q}show();connect()}else{nav.swap({v:'map',n:0});show();setTimeout(autoLook,1500)}}
+try{meta=get('meta')||{};if('key' in meta||'tried' in meta){delete meta.key;delete meta.tried;put('meta',meta)}if(!ONLINE)db=clean(get('data'))}catch{setTimeout(()=>toast('This browser is blocking storage, so nothing can be saved here.'))}
+function boot(d){if(ONLINE){if(d?.stack?.length){stack.splice(0,stack.length,...d.stack);X=d.X;Q=d.Q}show();connect()}else{nav.swap({v:'map',n:0});show()}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({stack,X,Q}));hot?.ready?hot.ready(boot):boot(hot?.data);
 document.fonts?.ready.then(paint);addEventListener('storage',e=>{if(!ONLINE&&e.key===K+'data'&&!X){db=clean(get('data'));show()}});
 if(!ONLINE&&'serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{saved='Works offline.';if($('sv'))$('sv').textContent=saved}).catch(()=>{saved='Offline use isn’t ready. Reopen this page with internet.'});
